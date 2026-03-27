@@ -3,6 +3,7 @@ const taskInput = document.querySelector("#task-input");
 const taskList = document.querySelector("#task-list");
 const taskTotal = document.querySelector("#task-total");
 const taskComplete = document.querySelector("#task-complete");
+const clearCompletedButton = document.querySelector("#clear-completed");
 
 const tasks = [
   { id: crypto.randomUUID(), title: "GitHub 이슈 만들기", done: true },
@@ -63,6 +64,12 @@ taskForm.addEventListener("submit", (event) => {
   });
 
   taskInput.value = "";
+  renderTasks();
+});
+
+clearCompletedButton.addEventListener("click", () => {
+  const activeTasks = tasks.filter((task) => !task.done);
+  tasks.splice(0, tasks.length, ...activeTasks);
   renderTasks();
 });
 
